@@ -1,0 +1,335 @@
+/* Base */
+:root {
+  --primary: #0a3d62;
+  --primary-dark: #07406f;
+  --accent: #f9ca24;
+  --bg: #f4f8fc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --border: #e3e8ee;
+  --shadow: 0 6px 18px rgba(10,61,98,0.06);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #222;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(10,61,98,0.08);
+}
+.logo-img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin-right: 0.8rem;
+}
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.nav-right {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.nav-right input,
+.nav-right select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  min-width: 150px;
+  font-size: 1rem;
+  background: #fff;
+  color: #222;
+  transition: border-color .18s;
+}
+.nav-right input:focus,
+.nav-right select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Container and header */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+.hero-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.hero-header h1 {
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.5px;
+}
+.hero-header .sub {
+  color: var(--muted);
+  font-size: 1.08rem;
+  margin-top: 0.2rem;
+}
+
+/* Cards grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Card */
+
+.card {
+  background: var(--card);
+  padding: 1.5rem 1.2rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: transform .18s, box-shadow .18s;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(10,61,98,0.13);
+  border-color: var(--primary);
+}
+
+/* Student photo - centered & cropped */
+.student-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+  background: linear-gradient(180deg,#fff,#f0f7ff);
+  box-shadow: 0 2px 8px rgba(10,61,98,0.09);
+}
+
+/* meta list */
+.student-meta {
+  list-style: none;
+  color: #2b2b2b;
+  font-size: 1rem;
+  text-align: left;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+}
+.student-meta li {
+  margin: 0.22rem 0;
+}
+
+/* button */
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(10,61,98,0.07);
+  transition: background .14s, box-shadow .14s;
+  outline: none;
+}
+.btn:hover, .btn:focus {
+  background: var(--accent);
+  color: var(--primary);
+  box-shadow: 0 4px 16px rgba(249,202,36,0.13);
+}
+.skill-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  margin: 3px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none; /* toggled via .active in JS */
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal.active {
+  display: flex;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+.modal-content {
+  position: relative;
+  z-index: 1000;
+  width: min(92%, 480px);
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.modal-body {
+  text-align: center;
+  width: 100%;
+}
+.modal-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  display: block;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 2px 8px rgba(10,61,98,0.09);
+}
+#modalTitle {
+  font-size: 1.3rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+#modalContact, #modalSkills, #modalMore {
+  font-size: 1.05rem;
+  color: #333;
+  margin-bottom: 0.2rem;
+}
+.modal-close {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+  transition: color .14s;
+}
+.modal-close:hover {
+  color: var(--primary);
+}
+/* ...existing code... */
+
+.skills-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin-left: 0.2em;
+  vertical-align: middle;
+}
+
+.skill-pill {
+  display: inline-block;
+  padding: 0.22em 0.8em;
+  font-size: 0.95em;
+  border-radius: 1em;
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(10,61,98,0.07);
+  border: 1px solid #f7e49c;
+  transition: background 0.18s, color 0.18s;
+}
+
+.skill-pill:nth-child(2n) {
+  background: #e3e8ee;
+  color: var(--primary-dark);
+  border-color: #cfd8dc;
+}
+
+.skill-pill:nth-child(3n) {
+  background: #dff9fb;
+  color: #30336b;
+  border-color: #badcfa;
+}
+
+/* ...existing code... */
+
+/* Footer */
+.footer {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 1rem;
+  margin-top: 2rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 -2px 8px rgba(10,61,98,0.08);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .nav-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+  }
+  .nav-right input {
+    flex: 1;
+    min-width: 120px;
+  }
+  .container {
+    padding: 0 0.5rem;
+  }
+  .modal-content {
+    width: min(98%, 98vw);
+    padding: 1.2rem 0.7rem;
+  }
+  .modal-body {
+    text-align: center;
+  }
+  .hero-header h1 {
+    font-size: 1.3rem;
+  }
+}
+
+@media print {
+  .navbar, .footer, .modal-close, .print-btn {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    margin: 0;
+  }
+}

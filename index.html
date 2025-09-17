@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Information System | Computer Science Department</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-left">
+      <img src="DSVV_LOGO_PNG.png" alt="Department Logo" class="logo-img" />
+      <span class="site-title">Student Information System</span>
+    </div>
+    <div class="nav-right">
+      <input id="searchInput" type="search" placeholder="Search student..." aria-label="Search student" />
+      <select id="deptSelect" aria-label="Select department">
+        <option value="">All Departments</option>
+        <option>BSC IT</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+      <select id="semSelect" aria-label="Select semester">
+        <option value="">All Semesters</option>
+        <option>1st Semester</option>
+        <option>2nd Semester</option>
+        <option>3rd Semester</option>
+        <option>4th Semester</option>
+        <option>5th Semester</option>
+        <option>6th Semester</option>
+        <option>7th Semester</option>
+        <option>8th Semester</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="hero-header">
+      <h1>Computer Science — Student Directory</h1>
+      <p class="sub">
+        Welcome to the official student directory for the Computer Science Department.<br>
+        For HOD review and professional reference. Click <strong>View More</strong> to see detailed skills and achievements.
+      </p>
+    </header>
+
+
+    <!-- hero section -->
+     <section id="hero">
+  <button id="printAllBtn" class="btn">Print</button> <br><br>
+</section>
+
+<section class="cards-grid" id="cardsGrid" aria-label="Student Cards">
+  <!-- Student cards will load dynamically from Google Sheets -->
+</section>
+
+  <!-- Modal for Student Details -->
+<div class="modal" id="studentModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-content" role="document" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+    <!-- ✅ Wrap details inside printArea -->
+    <div class="modal-body" id="printArea">
+      <img id="modalPhoto" src="" alt="" class="modal-photo" />
+      <h2 id="modalTitle">Name</h2>
+      <p id="modalContact"></p>
+      <p id="modalSkills"></p>
+      <p id="modalMore"></p>
+    </div>
+
+    <!-- ✅ Keep print button inside modal-content -->
+    <button class="btn print-btn" id="printBtn">Print</button>
+  </div>
+</div>
+
+
+  <footer class="footer">
+    <p>&copy; 2025 Computer Science Department, DSVV. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
